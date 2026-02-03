@@ -1,0 +1,389 @@
+%==============================================================================
+% lecture-notes-a11y.sty
+% Accessible Lecture Notes Stylesheet
+% 
+% Purpose: Provides a comprehensive, accessibility-first stylesheet for 
+%          creating lecture notes with high-quality PDF/UA-1 compliance
+%
+% Requirements:
+%   - LaTeX: TeX Live 2025 or later with all packages updated
+%   - Engine: pdflatex (or lualatex for enhanced features)
+%   - Graphics: TikZ, Asymptote
+%   - Tagging: tagpdf package (for experimental tagging)
+%
+% Usage in your document:
+%   \RequirePackage{pdfmanagement-testphase}
+%   \DocumentMetadata{
+%     testphase = phase-III,
+%     pdfstandard = ua-1,
+%     pdfversion = 1.7,
+%     lang = en-US
+%   }
+%   \documentclass[11pt, oneside]{article}
+%   \usepackage{lecture-notes-a11y}
+%
+% For additional alt-text and manual tagging:
+%   \usepackage[mode=generic]{tagpdf}
+%
+%==============================================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{lecture-notes-a11y}[2025/02/03 Accessible Lecture Notes Stylesheet]
+
+%==============================================================================
+% PACKAGE OPTIONS
+%==============================================================================
+
+\newif\iflecturenotesa@detailed
+\newif\iflecturenotesa@tikz
+\newif\iflecturenotesa@asymptote
+
+\lecturenotesa@detailedfalse
+\lecturenotesa@tikztrue
+\lecturenotesa@asymptotetrue
+
+\DeclareOption{detailed}{\lecturenotesa@detailedtrue}
+\DeclareOption{notikz}{\lecturenotesa@tikzfalse}
+\DeclareOption{noasymptote}{\lecturenotesa@asymptotefalse}
+
+\ProcessOptions\relax
+
+%==============================================================================
+% CORE ACCESSIBILITY PACKAGES
+%==============================================================================
+
+% Ensure UTF-8 encoding for maximum compatibility
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+
+% Enhanced math typesetting with better accessibility
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsthm}
+
+% Hyperref for PDF bookmarks and metadata
+\RequirePackage[
+  bookmarks=true,
+  bookmarksnumbered=true,
+  hidelinks,
+  unicode=true,
+  pdfencoding=auto
+]{hyperref}
+
+% Proper document structure and page layout
+\RequirePackage{geometry}
+\geometry{
+  margin=1in,
+  headheight=15pt,
+  includehead,
+  includefoot
+}
+
+%==============================================================================
+% ENHANCED SEMANTIC STRUCTURE
+%==============================================================================
+
+% Sectioning with explicit semantic structure
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+    {-3.5ex \@plus -1ex \@minus -.2ex}%
+    {2.3ex \@plus.2ex}%
+    {\normalfont\Large\bfseries}%
+}
+
+\renewcommand{\subsection}{%
+  \@startsection{subsection}{2}{\z@}%
+    {-3.25ex \@plus -1ex \@minus -.2ex}%
+    {1.5ex \@plus.2ex}%
+    {\normalfont\large\bfseries}%
+}
+
+\renewcommand{\subsubsection}{%
+  \@startsection{subsubsection}{3}{\z@}%
+    {-3ex \@plus -1ex \@minus -.2ex}%
+    {1ex \@plus.2ex}%
+    {\normalfont\normalsize\bfseries}%
+}
+
+% Proper paragraph spacing for readability
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.5em plus 0.2em minus 0.1em}
+
+%==============================================================================
+% MATHEMATICAL TYPESETTING FOR ACCESSIBILITY
+%==============================================================================
+
+% Use equation environment (not $$) for all display math
+% Numbered equations for better referenceability
+\let\displaymath\[
+\let\enddisplaymath\]
+
+% Define a wrapper for inline math that's screen-reader friendly
+\newcommand{\inlinemath}[1]{$#1$}
+
+% For complex equations, encourage use of equation environment
+% Example: \begin{equation} ... \end{equation}
+
+%==============================================================================
+% FIGURE AND IMAGE HANDLING
+%==============================================================================
+
+\RequirePackage{graphicx}
+\RequirePackage{float}
+
+% Helper command for accessible figures
+% Usage: \accessiblegraphic[width=0.8\textwidth]{path/to/image}{Alt text description}
+\newcommand{\accessiblegraphic}[3][width=0.9\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[#1,alt={#3}]{#2}
+    \caption*{\small\textit{Description: #3}}
+  \end{figure}
+}
+
+% Accessible figure environment with required alt-text
+\newenvironment{accessiblefigure}[1]{%
+  \begin{figure}[H]
+  \centering
+}{%
+  \end{figure}
+}
+
+%==============================================================================
+% TABLE ENHANCEMENTS
+%==============================================================================
+
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{xcolor}
+
+% Define table header style for accessibility
+\newcolumntype{H}{>{\bfseries}l}
+
+% Enhanced table environment with row contrast for readability
+\newcommand{\tableheadercolor}{\rowcolor{lightgray!30}}
+
+%==============================================================================
+% LISTS AND ENUMERATIONS
+%==============================================================================
+
+\RequirePackage{enumitem}
+
+% Configure lists for better spacing and semantics
+\setlist[itemize]{
+  nosep,
+  labelindent=\parindent,
+  leftmargin=*,
+  label=\textbullet
+}
+
+\setlist[enumerate]{
+  nosep,
+  labelindent=\parindent,
+  leftmargin=*
+}
+
+\setlist[description]{
+  nosep,
+  labelindent=\parindent,
+  leftmargin=*,
+  style=nextline
+}
+
+%==============================================================================
+% COLORS AND CONTRAST
+%==============================================================================
+
+% Define accessible color palette
+% Avoid relying solely on color for information
+\definecolor{a11y-primary}{RGB}{0, 51, 102}       % Dark blue
+\definecolor{a11y-accent}{RGB}{204, 51, 0}        % Dark orange
+\definecolor{a11y-success}{RGB}{0, 102, 51}       % Dark green
+\definecolor{a11y-warning}{RGB}{153, 102, 0}      % Dark brown
+\definecolor{a11y-danger}{RGB}{153, 0, 0}         % Dark red
+
+% Command to highlight important content with both color and markers
+\newcommand{\highlightimportant}[1]{%
+  \colorbox{yellow!30}{\textbf{Important:} #1}%
+}
+
+%==============================================================================
+% THEOREM AND PROOF ENVIRONMENTS
+%==============================================================================
+
+% Use standard theorem styles with clear semantic markers
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+% Proof environment with clear semantic markers
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+%==============================================================================
+% CODE LISTINGS (if needed)
+%==============================================================================
+
+\RequirePackage{listings}
+\RequirePackage{xcolor}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  commentstyle=\color{gray},
+  keywordstyle=\color{a11y-primary},
+  stringstyle=\color{a11y-success},
+  showstringspaces=false,
+  captionpos=b,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  xleftmargin=15pt,
+  xrightmargin=5pt
+}
+
+%==============================================================================
+% HEADERS AND FOOTERS
+%==============================================================================
+
+\RequirePackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+% Right side: page number
+\rhead{\thepage}
+
+% Left side: section name (make sure this is descriptive for screen readers)
+\lhead{\nouppercase{\leftmark}}
+
+% Footer: document metadata or course info
+\cfoot{\small Document: Lecture Notes}
+
+% Simplify first page
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \cfoot{\small Document: Lecture Notes}%
+}
+
+%==============================================================================
+% DOCUMENT METADATA HELPERS
+%==============================================================================
+
+% Commands to set document metadata
+\newcommand{\lecturedate}[1]{\def\@lecturedate{#1}}
+\newcommand{\lecturetopic}[1]{\def\@lecturetopic{#1}}
+\newcommand{\lectureauthor}[1]{\def\@lectureauthor{#1}}
+
+% Initialize defaults
+\def\@lecturedate{\today}
+\def\@lecturetopic{Lecture Notes}
+\def\@lectureauthor{Course Instructor}
+
+% Title page with semantic structure
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \vspace*{2cm}
+  \begin{center}
+    {\LARGE\bfseries\@title\par}
+    \vspace{0.5cm}
+    {\large\@lecturetopic\par}
+    \vspace{1cm}
+    {\normalsize\@lectureauthor\par}
+    \vspace{0.5cm}
+    {\normalsize\@lecturedate\par}
+  \end{center}
+  \vspace{1cm}
+  \newpage
+}
+
+%==============================================================================
+% TIKZ CONFIGURATION (if enabled)
+%==============================================================================
+
+\iflecturenotesa@tikz
+  \RequirePackage{tikz}
+  \usetikzlibrary{shapes, arrows, positioning, calc, decorations.pathmorphing}
+  
+  % Accessibility note for TikZ diagrams:
+  % Always provide a \caption or text description for TikZ-based figures
+  % Example: Wrap TikZ graphics in \accessiblefigure environment
+\fi
+
+%==============================================================================
+% ASYMPTOTE INTEGRATION (if enabled)
+%==============================================================================
+
+\iflecturenotesa@asymptote
+  % Asymptote inline mode for embedded graphics
+  \RequirePackage{asymptote}
+  
+  % Note: Asymptote graphics should be pre-compiled or embedded
+  % with descriptive captions for accessibility
+\fi
+
+%==============================================================================
+% IMPORTANT ACCESSIBILITY REMINDERS
+%==============================================================================
+
+% These are best practices to follow when using this package:
+
+% 1. ALWAYS provide alt-text for figures
+%    Use: \accessiblegraphic[options]{image}{Alt text}
+%
+% 2. Use the equation environment for all display math
+%    NOT: $$ ... $$
+%    YES: \[ ... \] or \begin{equation} ... \end{equation}
+%
+% 3. Structure documents with sections, not just font sizing
+%    Use: \section{}, \subsection{}, etc.
+%
+% 4. Don't rely on color alone to convey information
+%    Use: \highlightimportant{}, text markers, patterns
+%
+% 5. Provide descriptive link text in hyperlinks
+%    NOT: \href{url}{click here}
+%    YES: \href{url}{description of link content}
+%
+% 6. Use semantic list environments
+%    Use: itemize, enumerate, description
+%    NOT: manual indentation with \quad
+%
+% 7. Test your PDF with accessibility checkers
+%    Use: PDF/UA-1 validation tools
+%    Verify: Reading order, alt text, color contrast
+%
+% 8. For TikZ diagrams: Provide textual descriptions
+%    Always include detailed captions
+%
+% 9. For Asymptote graphics: Embed or pre-compile with care
+%    Ensure figures are legible and properly captioned
+%
+% 10. Validate the final PDF with a screen reader
+%     Test with NVDA (Windows), JAWS, or similar tools
+
+%==============================================================================
+% UTILITY COMMANDS
+%==============================================================================
+
+% Command to mark content for testing
+\newcommand{\testingnote}[1]{%
+  \PackageWarning{lecture-notes-a11y}{#1}%
+}
+
+% Command to ensure proper document language tagging
+\newcommand{\setdocumentlanguage}[1]{%
+  \hypersetup{pdflang=#1}%
+}
+
+%==============================================================================
+% END OF PACKAGE
+%==============================================================================
+
+\endinput

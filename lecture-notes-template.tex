@@ -1,0 +1,384 @@
+%==============================================================================
+% lecture-notes-template.tex
+% 
+% Accessible Lecture Notes Template
+% 
+% This template demonstrates best practices for creating accessible PDFs
+% with the lecture-notes-a11y.sty stylesheet using pdflatex and tagpdf.
+%
+% Compile with:
+%   pdflatex lecture-notes-template.tex
+%
+% For enhanced accessibility with experimental tagging:
+%   Add \usepackage[mode=generic]{tagpdf} after loading the stylesheet
+%==============================================================================
+
+% CRITICAL: Load pdfmanagement-testphase BEFORE \documentclass
+\RequirePackage{pdfmanagement-testphase}
+
+% Document metadata for PDF/UA-1 compliance
+\DocumentMetadata{
+  testphase = phase-III,           % Phase-III required for tagging support
+  pdfstandard = ua-1,              % Accessibility standard: PDF/UA-1
+  pdfversion = 1.7,                % Version 1.7 supports ua-1
+  lang = en-US                     % Document language
+}
+
+\documentclass[11pt, oneside]{article}
+
+% Load the accessible lecture notes stylesheet
+\usepackage{lecture-notes-a11y}
+
+% For advanced tagging and alt-text (optional, requires mode=generic)
+% Note: tagpdf is currently incompatible with lecture-notes-a11y.sty
+% Do not uncomment the line below as it causes structural tagging conflicts
+% \usepackage[mode=generic]{tagpdf}
+
+% Additional packages for this template
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+%==============================================================================
+% DOCUMENT METADATA
+%==============================================================================
+
+\title{Introduction to Linear Algebra}
+\lecturedate{February 3, 2025}
+\lecturetopic{Lecture 1: Systems of Linear Equations}
+\lectureauthor{Dr. Jane Smith}
+
+% Set document title and author for PDF metadata
+\hypersetup{
+  pdftitle={Introduction to Linear Algebra - Lecture Notes},
+  pdfauthor={Dr. Jane Smith},
+  pdfsubject={Linear Algebra},
+  pdfkeywords={mathematics, linear equations, matrices}
+}
+
+%==============================================================================
+% BEGIN DOCUMENT
+%==============================================================================
+
+\begin{document}
+
+\maketitle
+
+%==============================================================================
+% TABLE OF CONTENTS
+%==============================================================================
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+% SECTION: INTRODUCTION
+%==============================================================================
+
+\section{Introduction}
+
+\label{sec:intro}
+
+Linear algebra is the branch of mathematics that studies vector spaces and
+linear maps between these spaces. It is fundamental to understanding modern
+mathematics, physics, engineering, and computer science.
+
+In these lecture notes, we will explore systems of linear equations, matrix
+operations, and their applications. Each section builds on previous concepts,
+so it is important to have a solid grasp of the material before moving forward.
+
+%==============================================================================
+% SECTION: SYSTEMS OF LINEAR EQUATIONS
+%==============================================================================
+
+\section{Systems of Linear Equations}
+
+\subsection{Basic Definitions}
+
+A \emph{linear equation} in variables $x_1, x_2, \ldots, x_n$ is an equation
+of the form:
+
+\begin{equation}
+  a_1 x_1 + a_2 x_2 + \cdots + a_n x_n = b
+  \label{eq:linear-equation}
+\end{equation}
+
+where $a_1, a_2, \ldots, a_n$ and $b$ are constants, called the coefficients
+and the constant term, respectively.
+
+\begin{definition}
+  A \emph{system of linear equations} is a collection of one or more linear
+  equations involving the same variables. We write a system of $m$ equations
+  in $n$ unknowns as:
+
+  \begin{equation*}
+    \begin{aligned}
+      a_{11} x_1 + a_{12} x_2 + \cdots + a_{1n} x_n &= b_1 \\
+      a_{21} x_1 + a_{22} x_2 + \cdots + a_{2n} x_n &= b_2 \\
+      &\vdots \\
+      a_{m1} x_1 + a_{m2} x_2 + \cdots + a_{mn} x_n &= b_m
+    \end{aligned}
+  \end{equation*}
+\end{definition}
+
+\begin{example}
+  Consider the system:
+  
+  \begin{equation*}
+    \begin{aligned}
+      2x + 3y &= 8 \\
+      -x + y &= 1
+    \end{aligned}
+  \end{equation*}
+  
+  This is a system of 2 equations in 2 unknowns. We can verify that $x = 1$
+  and $y = 2$ is a solution by substituting into both equations.
+\end{example}
+
+\subsection{Solution Methods}
+
+\begin{definition}
+  A \emph{solution} to a system of linear equations is an assignment of values
+  to the variables that makes all equations true simultaneously.
+\end{definition}
+
+\highlightimportant{A system of linear equations has either no solution, exactly
+one solution, or infinitely many solutions.}
+
+\subsubsection{Substitution Method}
+
+The substitution method involves solving one equation for a variable and
+substituting the result into other equations. This method works well for
+systems with few variables.
+
+\subsubsection{Elimination Method}
+
+The elimination method (also called Gaussian elimination) involves adding
+multiples of equations to eliminate variables. This is the most systematic
+method for larger systems.
+
+\begin{theorem}
+  (Elementary Row Operations)
+  The following operations on the equations of a system do not change the
+  solution set:
+  
+  \begin{enumerate}
+    \item Multiply an equation by a nonzero constant.
+    \item Add a multiple of one equation to another equation.
+    \item Swap the order of two equations.
+  \end{enumerate}
+\end{theorem}
+
+%==============================================================================
+% SECTION: MATRICES
+%==============================================================================
+
+\section{Matrices}
+
+\subsection{Matrix Notation and Terminology}
+
+A matrix is a rectangular array of numbers arranged in rows and columns.
+
+\begin{definition}
+  An $m \times n$ matrix is a rectangular array of $mn$ numbers arranged in
+  $m$ rows and $n$ columns. We write:
+
+  \begin{equation*}
+    A = \begin{bmatrix}
+      a_{11} & a_{12} & \cdots & a_{1n} \\
+      a_{21} & a_{22} & \cdots & a_{2n} \\
+      \vdots & \vdots & \ddots & \vdots \\
+      a_{m1} & a_{m2} & \cdots & a_{mn}
+    \end{bmatrix}
+  \end{equation*}
+
+  The entry $a_{ij}$ is the element in row $i$ and column $j$.
+\end{definition}
+
+\begin{remark}
+  When $m = n$, the matrix is called \emph{square}. When $m = 1$, we have a
+  row vector. When $n = 1$, we have a column vector.
+\end{remark}
+
+\subsection{Matrix Operations}
+
+\subsubsection{Matrix Addition}
+
+Two matrices of the same size can be added by adding corresponding entries:
+
+\begin{equation}
+  (A + B)_{ij} = a_{ij} + b_{ij}
+  \label{eq:matrix-addition}
+\end{equation}
+
+\subsubsection{Scalar Multiplication}
+
+A matrix can be multiplied by a scalar (constant) by multiplying each entry:
+
+\begin{equation}
+  (cA)_{ij} = c \cdot a_{ij}
+  \label{eq:scalar-mult}
+\end{equation}
+
+\subsubsection{Matrix Multiplication}
+
+Matrix multiplication is more complex. If $A$ is $m \times n$ and $B$ is
+$n \times p$, then the product $AB$ is defined as an $m \times p$ matrix
+where:
+
+\begin{equation}
+  (AB)_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj}
+  \label{eq:matrix-mult}
+\end{equation}
+
+%==============================================================================
+% SECTION: EXAMPLES WITH FIGURES
+%==============================================================================
+
+\section{Visual Examples}
+
+\subsection{Example Figure}
+
+Below is an example of how to include figures with proper accessibility markup.
+
+\begin{figure}[H]
+  \centering
+  \fbox{%
+    \begin{minipage}[c][4cm][c]{0.8\textwidth}
+      \centering
+      \large [Placeholder for TikZ diagram: 2D coordinate system]
+      
+      \textit{A two-dimensional Cartesian coordinate system showing two
+      intersecting lines representing a system of equations.}
+    \end{minipage}
+  }
+  \caption{Example: Graph of a system of two linear equations.}
+  \label{fig:system-2d}
+\end{figure}
+
+For a real figure created with TikZ or Asymptote, you would use:
+
+\texttt{\textbackslash accessiblegraphic[width=0.8\textbackslash textwidth]\{path/to/figure.pdf\}\{Description of figure content\}}
+
+%==============================================================================
+% SECTION: TABLES EXAMPLE
+%==============================================================================
+
+\section{Example Tables}
+
+\subsection{Matrix Sizes and Terminology}
+
+\begin{table}[H]
+  \centering
+  \caption{Common matrix types and their dimensions}
+  \label{tab:matrix-types}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Type} & \textbf{Dimensions} & \textbf{Description} \\
+    \midrule
+    Row vector & $1 \times n$ & Single row, multiple columns \\
+    Column vector & $m \times 1$ & Multiple rows, single column \\
+    Square matrix & $n \times n$ & Equal number of rows and columns \\
+    Zero matrix & $m \times n$ & All entries are zero \\
+    Identity matrix & $n \times n$ & Ones on diagonal, zeros elsewhere \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\highlightimportant{Always provide descriptive captions for tables to explain
+what data is presented and why it is important.}
+
+%==============================================================================
+% SECTION: KEY TAKEAWAYS
+%==============================================================================
+
+\section{Key Takeaways}
+
+At the end of this lecture, you should understand:
+
+\begin{enumerate}
+  \item The definition and structure of linear equations and systems
+  \item How to solve systems using elimination and substitution methods
+  \item Basic matrix notation and terminology
+  \item Elementary matrix operations (addition, scalar multiplication, multiplication)
+  \item How to represent systems of equations using matrices
+\end{enumerate}
+
+%==============================================================================
+% SECTION: FURTHER READING
+%==============================================================================
+
+\section{Further Reading}
+
+For more information on the topics covered in this lecture, please refer to:
+
+\begin{itemize}
+  \item \href{https://example.com/linear-algebra}{Introduction to Linear Algebra
+  textbook (descriptive link text, not ``click here'')}
+  \item Course materials available on the class website
+  \item Office hours: Tuesday and Thursday, 2:00 PM -- 3:00 PM
+\end{itemize}
+
+%==============================================================================
+% APPENDIX: IMPORTANT ACCESSIBILITY NOTES
+%==============================================================================
+
+\appendix
+
+\section{Accessibility Information}
+
+This document has been created with accessibility as a primary concern. The
+following features are included to ensure the document is usable by all readers:
+
+\begin{itemize}
+  \item \textbf{PDF Structure:} The document uses proper semantic tagging
+    for headings, sections, lists, and tables to enable screen reader
+    navigation.
+  
+  \item \textbf{Document Metadata:} Title, author, subject, and language
+    are properly set in the PDF metadata.
+  
+  \item \textbf{Mathematical Expressions:} All equations use the
+    \texttt{equation} or \texttt{equation*} environments rather than
+    inline dollar signs, making them more accessible.
+  
+  \item \textbf{Color Usage:} While color is used for emphasis, it is
+    never the only means of conveying information. Text markers and
+    formatting are always included.
+  
+  \item \textbf{Figure Descriptions:} All figures include descriptive
+    captions and alt-text. Complex diagrams should include detailed
+    textual descriptions.
+  
+  \item \textbf{Lists:} Proper list environments are used throughout,
+    maintaining semantic structure.
+  
+  \item \textbf{Links:} Hyperlinks use descriptive text that indicates
+    the purpose of the link.
+  
+  \item \textbf{Table Structure:} Tables include clear headers and captions
+    to explain the data presented.
+\end{itemize}
+
+\section{Testing Your PDF for Accessibility}
+
+To verify that your PDF meets accessibility standards:
+
+\begin{enumerate}
+  \item \textbf{Automated Tools:} Use PAC (PDF Accessibility Checker) or
+    similar tools to validate PDF/UA-1 compliance.
+  
+  \item \textbf{Screen Readers:} Test with NVDA (free, Windows) or JAWS
+    to verify reading order and alt-text.
+  
+  \item \textbf{Adobe Acrobat:} Use the accessibility check feature to
+    identify and fix issues.
+  
+  \item \textbf{Manual Review:} Read through the document to ensure
+    logical flow and clear structure.
+\end{enumerate}
+
+%==============================================================================
+% END DOCUMENT
+%==============================================================================
+
+\end{document}

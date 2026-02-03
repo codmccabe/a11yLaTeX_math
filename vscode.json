@@ -1,0 +1,15 @@
+{
+  "comments": "VS Code configuration for accessible LaTeX lecture notes",
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "editor.wordWrap": "on",
+  "[tex]": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.trimAutoWhitespace": true
+  },
+  "[latex]": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  }
+}
